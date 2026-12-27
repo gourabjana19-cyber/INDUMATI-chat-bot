@@ -1,18 +1,20 @@
-# Indumati – AI-Powered Telegram Chatbot
+# INDUMATI – AI-Powered Telegram Chatbot
 
-Indumati is an AI-powered Telegram chatbot developed using Python and Google's Gemini API. It provides conversational interactions through Telegram, maintains temporary conversation context, and uses a customized AI personality to deliver more natural and engaging responses.
+INDUMATI is an AI-powered Telegram chatbot developed using Python and Google's Gemini API. It provides personalized conversational experiences through Telegram, maintains individual conversation contexts, and uses a customized AI personality to make interactions more natural and engaging.
 
-The project demonstrates practical implementation of API integration, asynchronous programming, conversational memory management, and modular Python application development.
+The project demonstrates practical implementation of Python backend development, REST API integration, asynchronous programming, conversation management, and third-party API authentication.
 
 ## Features
 
-- **AI-Powered Conversations:** Generates context-aware responses using Google's Gemini API.
-- **Telegram Integration:** Allows users to interact with the AI assistant through Telegram.
-- **Conversational Memory:** Maintains conversation history during application runtime.
-- **Custom AI Personality:** Uses system instructions to maintain a consistent conversational personality.
-- **Asynchronous API Communication:** Uses HTTPX AsyncClient for asynchronous HTTP requests.
-- **Modular Architecture:** Separates configuration, AI services, personality management, memory, and message handling.
-- **Secure Configuration:** Uses environment variables to manage API credentials.
+- **AI-Powered Conversations:** Generates intelligent and context-aware responses using Google's Gemini API.
+- **Telegram Integration:** Allows users to interact with the chatbot directly through Telegram.
+- **Personalized Interaction:** Collects and uses individual user names to personalize conversations.
+- **Conversational Memory:** Maintains separate conversation histories for individual users during runtime.
+- **Custom AI Personality:** Uses customized system instructions to maintain a consistent conversational style.
+- **Asynchronous API Communication:** Uses HTTPX AsyncClient for asynchronous communication with Gemini.
+- **Session Management:** Supports conversation reset functionality through Telegram commands.
+- **Secure API Authentication:** Uses environment variables and HTTP request headers to protect API credentials.
+- **Modular Architecture:** Separates configuration, AI services, personality, memory, and Telegram message handling.
 
 ## Technology Stack
 
@@ -21,14 +23,14 @@ The project demonstrates practical implementation of API integration, asynchrono
 | Python | Backend development |
 | Telegram Bot API | User interaction |
 | Google Gemini API | AI response generation |
-| HTTPX | Asynchronous HTTP communication |
 | python-telegram-bot | Telegram bot framework |
+| HTTPX | Asynchronous HTTP communication |
 | python-dotenv | Environment variable management |
 
 ## Project Structure
 
 ```text
-indumati-chat-bot/
+INDUMATI-chat-bot/
 │
 ├── src/
 │   ├── __init__.py
@@ -45,16 +47,18 @@ indumati-chat-bot/
 └── README.md
 ```
 
-### Core Components
+## Application Architecture
 
-| File | Description |
+The application follows a modular architecture in which each component handles a specific responsibility.
+
+| Component | Responsibility |
 |---|---|
-| `main.py` | Initializes and starts the Telegram bot. |
+| `main.py` | Initializes the Telegram bot and registers command and message handlers. |
 | `config.py` | Loads environment variables and configures API settings. |
 | `persona.py` | Defines the chatbot's personality and system instructions. |
-| `memory.py` | Manages temporary conversation history. |
-| `gemini_service.py` | Handles communication with Google's Gemini API. |
-| `handlers.py` | Processes incoming Telegram messages and bot commands. |
+| `memory.py` | Manages individual user sessions, names, and conversation histories. |
+| `gemini_service.py` | Handles asynchronous communication with Google's Gemini API. |
+| `handlers.py` | Processes Telegram commands, user messages, and AI responses. |
 
 ## Installation and Setup
 
@@ -62,19 +66,19 @@ indumati-chat-bot/
 
 - Python 3.10 or later.
 - A Telegram account.
-- A Telegram Bot Token generated through BotFather.
+- A Telegram Bot Token from BotFather.
 - A Google Gemini API key.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/gourabjana19-cyber/indumati-chat-bot.git
+git clone https://github.com/gourabjana19-cyber/INDUMATI-chat-bot.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd indumati-chat-bot
+cd INDUMATI-chat-bot
 ```
 
 ### 3. Create a Virtual Environment
@@ -113,7 +117,9 @@ pip install -r requirements.txt
 
 Create a `.env` file in the root directory of the project.
 
-Use `.env.example` as a reference and add your credentials:
+Use `.env.example` as a reference.
+
+Add the following credentials:
 
 ```env
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
@@ -122,7 +128,7 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Replace the placeholder values with your actual credentials.
 
-Do not commit the `.env` file or expose API credentials publicly.
+**Security Notice:** Never upload your `.env` file, Telegram bot token, or Gemini API key to GitHub.
 
 ### 6. Run the Application
 
@@ -132,70 +138,72 @@ python main.py
 
 Once the application starts, open Telegram and send a message to your bot.
 
-## Conversation Memory
+## Available Telegram Commands
 
-Indumati currently uses temporary in-memory storage to maintain conversational context.
+| Command | Description |
+|---|---|
+| `/start` | Starts a new conversation and asks for the user's name. |
+| `/reset` | Clears the current conversation history and resets the saved name. |
+
+## Conversation Memory Management
+
+INDUMATI uses an in-memory session management system to maintain individual user conversations.
 
 Key characteristics:
 
-- Maintains conversation history during runtime.
-- Uses previous messages to provide context-aware responses.
-- Stores conversation data temporarily in application memory.
-- Conversation history is cleared when the application restarts.
+- Each Telegram user has a separate conversation session.
+- User names are stored individually.
+- Previous messages are used to maintain conversational context.
+- Conversation history is limited to 30 messages per user.
+- Users can reset their sessions using the `/reset` command.
 
-Persistent database storage is not currently implemented.
+**Current Limitation:** Conversation data is stored in application memory and is not permanently saved. All sessions and saved names are lost when the application restarts.
 
-## API Integration and Security
+## API Integration
 
-The application integrates with Google's Gemini API to generate AI-powered responses.
+INDUMATI integrates with Google's Gemini API to generate conversational responses.
 
-Security practices include:
+The application uses asynchronous HTTP requests through HTTPX to communicate with the Gemini API.
+
+The integration includes:
+
+- Customized system instructions.
+- Context-aware message generation.
+- API authentication through the `x-goog-api-key` HTTP header.
+- Request timeout handling.
+- HTTP error handling.
+- Network exception handling.
+
+## Security Practices
+
+The project follows basic security practices:
 
 - API credentials are loaded through environment variables.
-- Gemini API authentication uses the `x-goog-api-key` HTTP header.
-- API keys are not embedded in request URLs.
-- Sensitive environment files are excluded from Git tracking.
-- Credentials are not hardcoded into the application source code.
-
-## Deployment
-
-The application can be deployed on cloud platforms that support Python applications and long-running background processes.
-
-For deployment using Render:
-
-1. Connect the GitHub repository to Render.
-2. Configure the required environment variables:
-   - `GEMINI_API_KEY`
-   - `TELEGRAM_BOT_TOKEN`
-3. Install dependencies using:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Configure the appropriate startup command:
-
-```bash
-python main.py
-```
-
-5. Deploy the application.
+- Sensitive credentials are not hardcoded into application source files.
+- Gemini API keys are passed through HTTP request headers rather than request URLs.
+- `.env` files are excluded from Git tracking.
+- `.env.example` contains placeholder values for configuration reference.
 
 ## Future Improvements
 
 - Persistent conversation storage using SQLite.
-- Improved user-specific memory management.
-- Enhanced API error handling and retry mechanisms.
-- User preference management.
-- Additional personality customization options.
+- Long-term user-specific memory.
+- Improved conversation history management.
+- Enhanced API retry mechanisms.
+- User preference customization.
+- Additional chatbot personalization features.
 
 ## Author
 
 **Gourab Kumar Jana**
 
-- GitHub: [gourabjana19-cyber](https://github.com/gourabjana19-cyber)
-- LinkedIn: [Gourab Jana](https://www.linkedin.com/in/gourab-jana-84560b377/)
+- GitHub: https://github.com/gourabjana19-cyber
+- LinkedIn: https://www.linkedin.com/in/gourab-jana-84560b377/
+
+## Project Objective
+
+INDUMATI was developed as a personal project to explore Python backend development, third-party API integration, asynchronous programming, Telegram bot development, and AI-powered application architecture.
 
 ---
 
-Developed as a personal project to explore Python backend development, REST API integration, asynchronous programming, and AI-powered application development.
+Developed by Gourab Kumar Jana.
